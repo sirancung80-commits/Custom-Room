@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Custom ROM SM-J111F Tanpa PC (Brokkr / Eros 2 HP)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-alt: #1b2336;
+      --border: #29354d;
+      --text: #eef2f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #131926 0%, #17253b 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .chip-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .chip-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    h1 {
+      font-size: 1.48rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    p {
+      font-size: 0.93rem;
+      margin-bottom: 10px;
+    }
+
+    .banner {
+      padding: 13px 15px;
+      border-radius: 10px;
+      border-left: 4px solid;
+      font-size: 0.89rem;
+      margin-bottom: 14px;
+    }
+
+    .banner-red {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .banner-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .banner-green {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .spec-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .spec-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spec-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* Checklist */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checklist li:hover {
+      border-color: var(--accent);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .checklist label {
+      font-size: 0.91rem;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Tabs Brokkr vs Eros */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .step-block {
+      border-left: 2px solid var(--border);
+      padding-left: 15px;
+      margin-bottom: 20px;
+    }
+
+    .step-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-step {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f17;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    ol, ul.bullets {
+      padding-left: 20px;
+      font-size: 0.91rem;
+      margin-bottom: 8px;
+    }
+
+    ol li, ul.bullets li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.84em;
+      color: #7dd3fc;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.81rem;
+      padding: 10px 0 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="chips">
+        <span class="chip chip-blue">Samsung Galaxy J1 Ace (SM-J111F)</span>
+        <span class="chip chip-green">Tanpa PC • Brokkr &amp; Eros Flash Tool</span>
+      </div>
+      <h1>Panduan Custom ROM SM-J111F Tanpa PC (Metode 2 HP Anti-Bootloop)</h1>
+      <p class="lead">
+        Flashing TWRP &amp; Custom ROM menggunakan HP kedua (Host) via kabel OTG dengan aplikasi <strong>Brokkr Flash</strong> atau versi lamanya <strong>Eros Flash Tool</strong>.
+      </p>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-label">Kode Perangkat</div>
+          <div class="spec-val">SM-J111F (j1x3g)</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Chipset &amp; Arsitektur</div>
+          <div class="spec-val">Spreadtrum SC9830 • ARM 32-bit</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Syarat HP Host</div>
+          <div class="spec-val">Android 7.0+ &amp; USB OTG (No Root)</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Tentang Aplikasi Brokkr &amp; Eros Flash Tool</h2>
+      <p>
+        <strong>Brokkr Flash</strong> (<code>Gabriel2392/brokkr-flash</code>) adalah generasi penerus resmi dari <strong>Eros Flash Tool</strong>. Keduanya memakai protokol <strong>Odin Samsung</strong> lewat USB Host (OTG) pada HP kedua tanpa memerlukan akses root.
+      </p>
+      <div class="banner banner-red">
+        <strong>Aturan Wajib Anti-Brick:</strong> Jangan pernah menggunakan file TWRP atau ROM milik seri <code>SM-J110G / SM-J110H</code> (chipset Marvell). Pastikan semua file bertuliskan khusus <code>SM-J111F</code> / <code>j1x3g</code> dan arsitektur <strong>ARM (32-bit / armeabi-v7a)</strong>, bukan ARM64.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Checklist Persiapan Sebelum Eksekusi</h2>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <ul class="checklist" id="prepList">
+        <li>
+          <input type="checkbox" id="stepA" />
+          <label for="stepA"><strong>Aktifkan OEM Unlock &amp; USB Debugging:</strong> Buka <em>Pengaturan &gt; Tentang Perangkat &gt; Info Perangkat Lunak</em> &rarr; ketuk <em>Nomor Versi</em> 7x &rarr; masuk <em>Opsi Pengembang</em> &rarr; aktifkan <strong>Buka Kunci OEM (OEM Unlock)</strong> dan <strong>USB Debugging</strong>. (Mencegah error merah <em>Custom Binary Blocked by FRP Lock</em>).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="stepB" />
+          <label for="stepB"><strong>Siapkan Kabel Data &amp; OTG Normal:</strong> Pastikan HP Host mendukung USB OTG (aktifkan fitur <em>Koneksi OTG</em> di pengaturan HP Host jika merek Vivo/Oppo/Realme/Infinix) dan gunakan kabel Micro-USB jalur data yang kencang.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="stepC" />
+          <label for="stepC"><strong>Penempatan File yang Benar:</strong> Simpan <code>twrp-j111f.tar</code> di penyimpanan internal <strong>HP Host</strong>. Simpan <code>CustomROM-j111f.zip</code> dan <code>GApps-ARM-32bit.zip</code> (opsional) di <strong>MicroSD</strong> yang terpasang di dalam <code>SM-J111F</code>.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="stepD" />
+          <label for="stepD"><strong>Kapasitas Baterai Aman:</strong> Pastikan baterai HP Host dan <code>SM-J111F</code> minimal <strong>60%</strong> agar koneksi USB tidak terputus di tengah proses flashing.</label>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Langkah Flashing TWRP &amp; Custom ROM Tanpa Bootloop</h2>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 1</span>
+        <h3>Pasang TWRP via Download Mode (Pilih Aplikasi di HP Host)</h3>
+        <ol>
+          <li>Matikan total <code>SM-J111F</code>.</li>
+          <li>Tekan dan tahan tombol <strong>Volume Bawah + Home + Power</strong> bersamaan hingga muncul layar peringatan biru/hijau, lalu tekan <strong>Volume Atas</strong> 1x untuk masuk ke <strong>Download Mode</strong>.</li>
+          <li>Hubungkan HP Host ke <code>SM-J111F</code> memakai adaptor OTG + kabel Micro-USB, lalu ikuti pengaturan sesuai versi aplikasi yang kamu pakai:</li>
+        </ol>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('brokkr', this)">Brokkr Flash (Versi Baru)</button>
+          <button class="tab-btn" onclick="switchTab('eros', this)">Eros Flash Tool (Versi Lama)</button>
+        </div>
+
+        <div id="brokkr" class="tab-panel active">
+          <ol>
+            <li>Buka aplikasi <strong>Brokkr</strong> di HP Host dan izinkan akses perangkat USB Samsung yang muncul.</li>
+            <li>Centang kotak di samping slot <strong>AP</strong>, lalu pilih file <code>twrp-j111f.tar</code>.</li>
+            <li>Pada bagian <strong>Reboot Options</strong>, pilih <strong>Stay in Download mode</strong> (jangan pilih <em>Normal reboot</em> agar TWRP tidak tertimpa sistem bawaan Samsung).</li>
+            <li>Biarkan opsi <em>Use PIT</em> tetap tidak tercentang, lalu tekan tombol <strong>RUN</strong> dan tunggu indikator status berubah menjadi <strong>Hijau (Success)</strong>.</li>
+          </ol>
+        </div>
+
+        <div id="eros" class="tab-panel">
+          <ol>
+            <li>Buka aplikasi <strong>Eros Flash Tool</strong> di HP Host dan berikan izin akses USB OTG.</li>
+            <li>Ketuk slot <strong>AP</strong>, lalu pilih file <code>twrp-j111f.tar</code>.</li>
+            <li><strong>Matikan opsi Auto Reboot</strong>, serta pastikan saklar <em>Repartition</em> dan <em>Nand Erase</em> dalam posisi <strong>OFF / Mati</strong>.</li>
+            <li>Tekan tombol <strong>Start / Flash</strong> dan tunggu log sampai proses selesai tanpa pesan gagal.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 2</span>
+        <h3>Transisi Langsung ke TWRP &amp; Backup EFS (Kunci Anti-Bootloop)</h3>
+        <div class="banner banner-amber">
+          <strong>Jangan Sampai Lolos Booting Normal:</strong> Jika setelah flash TWRP HP menyala masuk ke logo Samsung biasa, sistem bawaan akan menghapus TWRP. Wajib langsung masuk ke tombol recovery!
+        </div>
+        <ol>
+          <li>Cabut kabel USB dari <code>SM-J111F</code>.</li>
+          <li>Tekan dan tahan <strong>Volume Bawah + Power</strong> selama ±7 detik sampai layar mati total, lalu <strong>segera pindah jari</strong> menahan <strong>Volume Atas + Home + Power</strong> secara bersamaan hingga logo <strong>TeamWin (TWRP)</strong> tampil.</li>
+          <li>Geser panah <em>Swipe to Allow Modifications</em>.</li>
+          <li>Masuk ke menu <strong>Backup</strong> &rarr; ketuk <em>Select Storage &rarr; MicroSD</em> &rarr; centang <strong><code>EFS</code></strong> (wajib untuk menjaga IMEI &amp; sinyal 4G), <code>Boot</code>, dan <code>System</code> &rarr; geser untuk mencadangkan.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 3</span>
+        <h3>Clean Wipe &amp; Instal Custom ROM dari MicroSD</h3>
+        <ol>
+          <li>Kembali ke menu utama TWRP &rarr; ketuk <strong>Wipe &rarr; Advanced Wipe</strong>.</li>
+          <li>Centang hanya 4 partisi ini: <strong>Dalvik / ART Cache</strong>, <strong>System</strong>, <strong>Data</strong>, dan <strong>Cache</strong>. (Jangan centang <em>MicroSD</em>!).</li>
+          <li>Geser <em>Swipe to Wipe</em>, lalu tekan tombol kembali ke menu utama TWRP.</li>
+          <li>Ketuk <strong>Install &rarr; Select Storage &rarr; MicroSD</strong>.</li>
+          <li>Pilih file <code>CustomROM-j111f.zip</code>. Jika ingin sekalian memasang Google Play Store atau Root, ketuk <em>Add more Zips</em> dan pilih <code>GApps (ARM 32-bit)</code> atau <code>Magisk.zip</code>.</li>
+          <li>Geser <em>Swipe to Confirm Flash</em> dan tunggu hingga tulisan <em>...done</em> muncul.</li>
+        </ol>
+      </div>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 4</span>
+        <h3>Reboot &amp; Booting Pertama</h3>
+        <ol>
+          <li>Setelah selesai flashing, ketuk <strong>Wipe Cache/Dalvik</strong> &rarr; geser konfirmasi, lalu ketuk <strong>Reboot System</strong>.</li>
+          <li>Jika muncul tawaran instal <em>TWRP App</em>, pilih <strong>Do Not Install</strong>.</li>
+          <li>Proses booting pertama kali memakan waktu <strong>5 hingga 10 menit</strong>. Tunggu hingga masuk ke layar pengaturan awal ROM baru.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. Penanganan Error &amp; Troubleshooting</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Masalah yang Muncul</th>
+            <th>Penyebab Utama</th>
+            <th>Solusi Cepat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HP tidak terdeteksi di Brokkr / Eros</td>
+            <td>Kabel hanya mendukung pengisian daya atau fitur OTG di HP Host belum aktif.</td>
+            <td>Aktifkan saklar <em>OTG</em> di pengaturan HP Host, ganti kabel Micro-USB data, atau cabut-colok ulang saat sudah di Download Mode.</td>
+          </tr>
+          <tr>
+            <td>Tulisan merah <code>Custom Binary Blocked by FRP Lock</code></td>
+            <td><em>OEM Unlock</em> belum diaktifkan sebelum memasang TWRP.</td>
+            <td>Flash ulang Stock Firmware <code>SM-J111F</code> (4 file: BL, AP, CP, CSC) lewat Brokkr/Eros, nyalakan HP, lalu aktifkan <em>OEM Unlock</em>.</td>
+          </tr>
+          <tr>
+            <td><code>ERROR: 7</code> saat install ZIP di TWRP</td>
+            <td>Versi TWRP usang atau file ROM bukan untuk kode <code>j1x3g / SM-J111F</code>.</td>
+            <td>Gunakan TWRP versi 3.1.1+ khusus <code>SM-J111F</code> dan pastikan ROM memang dibangun untuk J1 Ace <code>J111F</code>.</td>
+          </tr>
+          <tr>
+            <td>Stuck di bootanimation &gt; 15 menit (Bootloop)</td>
+            <td>Partisi data lama masih terkunci atau salah paket GApps (memakai ARM64).</td>
+            <td>Cabut baterai / paksa mati, masuk TWRP &rarr; <em>Wipe &rarr; Format Data</em> (ketik <code>yes</code>) &rarr; flash ulang ROM + GApps khusus <strong>ARM (32-bit)</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Panduan Teknis SM-J111F (No-PC OTG Method) • Siap dijalankan di GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const listItems = document.querySelectorAll('#prepList input[type="checkbox"]');
+    const progressFill = document.getElementById('progressFill');
+    const KEY = 'sm_j111f_brokkr_checklist';
+
+    function refreshChecklist() {
+      let doneCount = 0;
+      const saved = {};
+      listItems.forEach((box) => {
+        const lbl = box.nextElementSibling;
+        if (box.checked) {
+          doneCount++;
+          lbl.classList.add('done');
+        } else {
+          lbl.classList.remove('done');
+        }
+        saved[box.id] = box.checked;
+      });
+      progressFill.style.width = `${(doneCount / listItems.length) * 100}%`;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      } catch (err) {}
+    }
+
+    try {
+      const initial = JSON.parse(localStorage.getItem(KEY) || '{}');
+      listItems.forEach((box) => {
+        if (initial[box.id]) box.checked = true;
+      });
+    } catch (err) {}
+
+    listItems.forEach((box) => box.addEventListener('change', refreshChecklist));
+    refreshChecklist();
+
+    function switchTab(panelId, btn) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
