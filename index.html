@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Lengkap Custom ROM SM-J111F Tanpa PC (Anti-Bootloop)</title>
+  <!-- Font Inter untuk tipografi modern dan tajam -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Variabel Warna Dark Mode GitHub Style */
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-alt: #1b2336;
+      --border: #29354d;
+      --text: #eef2f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Bilah Utilitas Atas untuk Unduh Langsung index.html */
+    .utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .utility-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      flex-shrink: 0;
+    }
+
+    .btn-download-html {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-download-html:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-download-html:active {
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(145deg, #131926 0%, #17253b 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .chip-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .chip-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .chip-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.3);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .spec-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .spec-val {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 3px;
+    }
+
+    /* Navigasi Pill */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .nav-pills a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Card Umum */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      scroll-margin-top: 14px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--accent);
+    }
+
+    p {
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    /* Banner Peringatan / Info */
+    .banner {
+      padding: 13px 15px;
+      border-radius: 10px;
+      border-left: 4px solid;
+      font-size: 0.89rem;
+      margin-bottom: 14px;
+    }
+
+    .banner-red {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .banner-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .banner-green {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .verify-box {
+      background: rgba(34, 197, 94, 0.09);
+      border: 1px dashed rgba(34, 197, 94, 0.45);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      color: #86efac;
+      margin-top: 10px;
+    }
+
+    /* Bagian 1: Keuntungan vs Risiko */
+    .pc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .pc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .pc-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .pc-box.pros {
+      border-top: 4px solid var(--green);
+    }
+
+    .pc-box.cons {
+      border-top: 4px solid var(--red);
+    }
+
+    .pc-box h3 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .pc-box.pros h3 {
+      color: #4ade80;
+    }
+
+    .pc-box.cons h3 {
+      color: #f87171;
+    }
+
+    .pc-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .pc-list li {
+      font-size: 0.88rem;
+      margin-bottom: 11px;
+      padding-left: 22px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .pc-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .pc-box.pros .pc-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .pc-box.cons .pc-list li::before {
+      content: "!";
+      position: absolute;
+      left: 3px;
+      top: 0;
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .pc-list span.sub {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Bagian 2: Kartu Download */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 650px) {
+      .dl-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dl-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dl-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .dl-meta {
+      font-size: 0.82rem;
+      background: rgba(11, 15, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+    }
+
+    .dl-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 9px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .dl-link:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent);
+    }
+
+    /* Bagian 3: Checklist Interaktif */
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-status {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .btn-reset {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-reset:hover {
+      color: var(--red);
+      border-color: var(--red);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      transition: border-color 0.2s;
+    }
+
+    .checklist li:hover {
+      border-color: var(--accent);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist label {
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex: 1;
+      user-select: none;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Tabs */
+    .tab-group {
+      margin-top: 8px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-panel,
+    .hw-panel {
+      display: none;
+    }
+
+    .tab-panel.active,
+    .hw-panel.active {
+      display: block;
+    }
+
+    /* Step Block */
+    .step-block {
+      border-left: 2px solid var(--border);
+      padding-left: 16px;
+      margin-bottom: 22px;
+    }
+
+    .step-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag-step {
+      display: inline-block;
+      background: var(--accent);
+      color: #0b0f17;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    ol,
+    ul.bullets {
+      padding-left: 20px;
+      font-size: 0.91rem;
+      margin-bottom: 8px;
+    }
+
+    ol li,
+    ul.bullets li {
+      margin-bottom: 7px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.84em;
+      color: #7dd3fc;
+      word-break: break-word;
+    }
+
+    /* Kotak Perintah ADB + Tombol Copy */
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #080b12;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin: 8px 0 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #7dd3fc;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Bagian 6: Kecerobohan & Anti-Bootloop */
+    .mistake-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+
+    .mistake-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: #fca5a5;
+      margin-bottom: 5px;
+    }
+
+    .mistake-fix {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* Toast Notifikasi (Pengganti alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 999;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.81rem;
+      padding: 10px 0 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Bilah Utilitas untuk Unduh Langsung File index.html -->
+    <div class="utility-bar" id="topBar">
+      <div class="utility-info">
+        <span class="dot-live"></span>
+        <span>Siap GitHub Pages • File Mandiri <code>index.html</code></span>
+      </div>
+      <button type="button" class="btn-download-html" onclick="downloadIndexHtml()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download index.html
+      </button>
+    </div>
+
+    <!-- Header & Navigasi Cepat -->
+    <header class="hero">
+      <div class="chips">
+        <span class="chip chip-blue">Samsung Galaxy J1 Ace (SM-J111F)</span>
+        <span class="chip chip-green">Tanpa PC • Brokkr &amp; Eros 2 HP</span>
+        <span class="chip chip-purple">Tombol Rusak &amp; Anti-Bootloop</span>
+      </div>
+      <h1>Panduan Lengkap Custom ROM SM-J111F Tanpa PC (Anti-Bootloop)</h1>
+      <p class="lead">
+        Panduan lengkap untung-rugi Custom ROM, sumber unduhan file terpercaya, langkah flashing TWRP &amp; ROM lewat HP kedua (Host) menggunakan <strong>Brokkr Flash</strong> / <strong>Eros Flash Tool</strong>, solusi jika tombol fisik rusak, dan protokol anti-bootloop.
+      </p>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-label">Kode Perangkat</div>
+          <div class="spec-val">SM-J111F (j1x3g)</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Chipset &amp; Arsitektur</div>
+          <div class="spec-val">Spreadtrum SC9830 • ARM 32-bit</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Syarat HP Host</div>
+          <div class="spec-val">Android 7.0+ &amp; OTG (No Root)</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Navigasi Bagian Panduan">
+        <a href="#untung-rugi">1. Untung &amp; Risiko</a>
+        <a href="#download">2. Tempat Download</a>
+        <a href="#checklist">3. Checklist</a>
+        <a href="#flashing">4. Cara Flash</a>
+        <a href="#tombol-rusak">5. Tombol Rusak</a>
+        <a href="#anti-bootloop">6. Anti-Bootloop</a>
+      </nav>
+    </header>
+
+    <!-- BAGIAN 1: KEUNTUNGAN & RISIKO -->
+    <section class="card" id="untung-rugi">
+      <h2>1. Keuntungan &amp; Risiko Pasang Custom ROM di SM-J111F</h2>
+      <p>
+        Sistem bawaan Samsung Galaxy J1 Ace berhenti di <strong>Android 5.1.1 Lollipop (TouchWiz)</strong> dengan kapasitas RAM hanya <strong>1 GB</strong>. Sebelum memodifikasi sistem, pahami nilai tambah serta konsekuensi teknisnya:
+      </p>
+
+      <div class="pc-grid">
+        <div class="pc-box pros">
+          <h3>Keuntungan (Kelebihan)</h3>
+          <ul class="pc-list">
+            <li>
+              <strong>RAM 1 GB Jauh Lebih Lega &amp; Ringan</strong>
+              <span class="sub">Menghapus aplikasi bawaan Samsung (<em>bloatware</em>) yang berjalan di latar belakang sehingga multitasking lebih lancar dan perangkat tidak cepat panas.</span>
+            </li>
+            <li>
+              <strong>Naik Versi Android (6.0.1 / 7.1.2)</strong>
+              <span class="sub">Membuka kembali dukungan aplikasi modern yang sudah tidak dapat diinstal di Android 5.1.1 Lollipop bawaan.</span>
+            </li>
+            <li>
+              <strong>Kontrol Penuh &amp; Bebas Kustomisasi</strong>
+              <span class="sub">Mendukung pemasangan Root (Magisk), modul penghemat baterai, pemblokir iklan sistem, hingga pengaturan tampilan antarmuka.</span>
+            </li>
+            <li>
+              <strong>Menghidupkan Kembali HP Cadangan</strong>
+              <span class="sub">Sangat ideal menjadikan SM-J111F sebagai HP kedua yang responsif untuk musik, catatan offline, atau aplikasi ringan tanpa membeli perangkat baru.</span>
+            </li>
+            <li>
+              <strong>Bisa Dikerjakan 100% Tanpa PC / Laptop</strong>
+              <span class="sub">Cukup bermodal HP kedua dengan fitur USB OTG dan aplikasi Brokkr / Eros, proses flashing setara dengan menggunakan Odin di komputer.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pc-box cons">
+          <h3>Risiko (Kekurangan)</h3>
+          <ul class="pc-list">
+            <li>
+              <strong>Risiko Bootloop / Soft-Brick</strong>
+              <span class="sub">Salah memilih file seri (misalnya memakai ROM milik <code>SM-J110G</code>), lupa mengaktifkan <em>OEM Unlock</em>, atau salah paket GApps dapat membuat HP gagal masuk menu utama.</span>
+            </li>
+            <li>
+              <strong>Bug Minor pada Fitur Hardware</strong>
+              <span class="sub">Karena ROM bersifat <em>Unofficial</em> (buatan komunitas), kualitas kamera bisa sedikit menurun dibanding kamera bawaan Samsung, atau fitur Wi-Fi Hotspot / VoLTE terkadang memerlukan penyesuaian.</span>
+            </li>
+            <li>
+              <strong>Aplikasi Perbankan &amp; Dompet Digital Ditolak</strong>
+              <span class="sub">Status bootloader terbuka dan sistem modifikasi membuat beberapa aplikasi m-banking, e-wallet, atau game dengan proteksi keamanan ketat menolak berjalan.</span>
+            </li>
+            <li>
+              <strong>Risiko IMEI / Sinyal Hilang (Partisi EFS)</strong>
+              <span class="sub">Jika partisi <code>EFS</code> ikut terformat atau rusak tanpa cadangan TWRP, kartu SIM dan sinyal seluler tidak akan terbaca.</span>
+            </li>
+            <li>
+              <strong>Status Knox Permanen 0x1</strong>
+              <span class="sub">Memasang TWRP memicu <em>Knox Warranty Void</em> menjadi <code>0x1</code> secara permanen sehingga fitur keamanan khusus Samsung tidak lagi berfungsi.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="banner banner-amber" style="margin-top: 14px; margin-bottom: 0;">
+        <strong>Kesimpulan Praktis:</strong> Sangat direkomendasikan jika <code>SM-J111F</code> dipakai sebagai <strong>HP kedua / perangkat harian ringan</strong> yang butuh performa gesit dan versi Android lebih baru. Namun, <strong>tidak disarankan</strong> jika HP ini adalah satu-satunya perangkat utama yang wajib menjalankan aplikasi perbankan setiap hari.
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: SUMBER DOWNLOAD -->
+    <section class="card" id="download">
+      <h2>2. Tempat Download Custom ROM, TWRP, GApps &amp; Aplikasi</h2>
+      <p>
+        Unduh file hanya dari repositori resmi komunitas berikut dan pastikan judul file bertuliskan kode <code>SM-J111F</code> atau <code>j1x3g</code>:
+      </p>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <h3>A. Custom ROM SM-J111F</h3>
+            <p>Forum resmi pengembang Samsung Galaxy J1 Ace. Pilih ROM ringan agar RAM 1 GB tetap lancar:</p>
+            <div class="dl-meta">
+              <strong>ROM Populer untuk SM-J111F:</strong><br />
+              • <code>LineageOS 14.1 (Android 7.1.2)</code><br />
+              • <code>Resurrection Remix v5.8.5 (Android 7.1.2)</code><br />
+              • <code>AOKP Unofficial (Android 6.0.1)</code>
+            </div>
+          </div>
+          <a class="dl-link" href="https://xdaforums.com/f/samsung-galaxy-j1-ace-roms-kernels-recoveries.8037/" target="_blank" rel="noopener noreferrer">Buka XDA Forums J1 Ace &rarr;</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h3>B. TWRP Recovery (Format .tar)</h3>
+            <p>Menggantikan recovery bawaan Samsung lewat Brokkr / Eros di Download Mode.</p>
+            <div class="dl-meta">
+              <strong>Kata Kunci Pencarian:</strong><br />
+              <code>TWRP 3.1.1 / 3.2.3 SM-J111F .tar</code><br />
+              (Wajib unduh file ekstensi <code>.tar</code> atau <code>.tar.md5</code>, bukan <code>.img</code>).
+            </div>
+          </div>
+          <a class="dl-link" href="https://xdaforums.com/f/samsung-galaxy-j1-ace-roms-kernels-recoveries.8037/" target="_blank" rel="noopener noreferrer">Cari Thread TWRP SM-J111F &rarr;</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h3>C. Paket GApps (Google Play Store)</h3>
+            <p>Custom ROM murni belum menyertakan layanan Google Play Store.</p>
+            <div class="dl-meta">
+              <strong>Pilih Spesifikasi Ini (Jangan Salah!):</strong><br />
+              • Platform: <code>ARM</code> (Bukan ARM64!)<br />
+              • Android: <code>7.1</code> (untuk ROM 7.1.2) / <code>6.0</code> (ROM 6.0.1)<br />
+              • Variant: <code>Pico</code> (Ukuran paling kecil &amp; ringan)
+            </div>
+          </div>
+          <a class="dl-link" href="https://sourceforge.net/projects/opengapps/files/arm/" target="_blank" rel="noopener noreferrer">Buka OpenGApps ARM (SourceForge) &rarr;</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h3>D. Brokkr Flash (Pengganti Odin di HP)</h3>
+            <p>Penerus resmi dari <em>Eros Flash Tool</em> untuk HP kedua (Host Android 7.0+ dengan USB OTG).</p>
+            <div class="dl-meta">
+              <strong>Cara Unduh:</strong><br />
+              Buka halaman Releases &rarr; unduh file berakhiran <code>.apk</code> terbaru lalu instal di HP Host.
+            </div>
+          </div>
+          <a class="dl-link" href="https://github.com/Gabriel2392/brokkr-flash/releases" target="_blank" rel="noopener noreferrer">Download Brokkr APK (GitHub) &rarr;</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h3>E. Stock Firmware SM-J111F (Cadangan)</h3>
+            <p>Obat darurat paling ampuh jika terkena error <em>FRP Lock</em> atau bootloop parah.</p>
+            <div class="dl-meta">
+              <strong>Cara Cari:</strong><br />
+              Buka halaman SM-J111F &rarr; pilih CSC <code>XID</code> (Indonesia) &rarr; unduh firmware 4 file (<code>BL, AP, CP, CSC</code>).
+            </div>
+          </div>
+          <a class="dl-link" href="https://samfw.com/firmware/SM-J111F" target="_blank" rel="noopener noreferrer">Buka SamFw SM-J111F (XID) &rarr;</a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <h3>F. Bugjaeger Mobile ADB (Tombol Rusak)</h3>
+            <p>Wajib dipasang di HP Host jika tombol Volume Bawah atau Power J111F rusak untuk mengirim perintah reboot.</p>
+            <div class="dl-meta">
+              <strong>Perintah Utama:</strong><br />
+              <code>adb reboot download</code> &amp; <code>adb reboot recovery</code>
+            </div>
+          </div>
+          <a class="dl-link" href="https://play.google.com/store/apps/details?id=eu.sisik.hackendebug" target="_blank" rel="noopener noreferrer">Buka Bugjaeger di Play Store &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: CHECKLIST PERSIAPAN -->
+    <section class="card" id="checklist">
+      <div class="checklist-header">
+        <h2 style="margin-bottom: 0;">3. Checklist Persiapan Sebelum Eksekusi</h2>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span class="progress-status" id="progressText">0/4 Selesai</span>
+          <button type="button" class="btn-reset" onclick="resetChecklist()">Reset Centang</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <ul class="checklist" id="prepList">
+        <li>
+          <input type="checkbox" id="stepA" />
+          <label for="stepA"><strong>Aktifkan OEM Unlock &amp; USB Debugging:</strong> Buka <em>Pengaturan &gt; Tentang Perangkat &gt; Info Perangkat Lunak</em> &rarr; ketuk <em>Nomor Versi</em> 7x &rarr; masuk <em>Opsi Pengembang</em> &rarr; aktifkan <strong>Buka Kunci OEM (OEM Unlock)</strong> dan <strong>USB Debugging</strong>.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="stepB" />
+          <label for="stepB"><strong>Kabel Data &amp; OTG USB 2.0 Stabil:</strong> Aktifkan fitur <em>Koneksi OTG</em> di pengaturan HP Host (khusus Oppo/Vivo/Realme/Infinix) dan pastikan kabel Micro-USB mendukung transfer data.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="stepC" />
+          <label for="stepC"><strong>Penempatan File yang Tepat:</strong> Simpan <code>twrp-j111f.tar</code> di penyimpanan internal <strong>HP Host</strong>. Simpan <code>CustomROM-j111f.zip</code> dan <code>open_gapps-arm-7.1-pico.zip</code> di <strong>MicroSD</strong> yang terpasang di dalam <code>SM-J111F</code>.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="stepD" />
+          <label for="stepD"><strong>Cek Ukuran File &amp; Baterai:</strong> Pastikan file hasil unduhan tidak 0 KB (korup) dan baterai kedua HP minimal <strong>60%</strong>.</label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- BAGIAN 4: LANGKAH FLASHING -->
+    <section class="card" id="flashing">
+      <h2>4. Langkah Flashing TWRP &amp; Custom ROM (Metode 2 HP)</h2>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 1</span>
+        <h3>Pasang TWRP via Download Mode</h3>
+        <ol>
+          <li>Matikan total <code>SM-J111F</code>.</li>
+          <li>Tekan dan tahan tombol <strong>Volume Bawah + Home + Power</strong> bersamaan hingga muncul layar peringatan biru/hijau, lalu tekan <strong>Volume Atas</strong> 1x. <em>(Jika tombol rusak, gunakan cara di Bagian 5)</em>.</li>
+          <li>Hubungkan HP Host ke <code>SM-J111F</code> memakai adaptor OTG + kabel Micro-USB, lalu jalankan sesuai aplikasi di HP Host:</li>
+        </ol>
+
+        <div class="tab-group">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" onclick="switchTab('brokkr', this, 'tab-panel')">Brokkr Flash (Versi Baru)</button>
+            <button type="button" class="tab-btn" onclick="switchTab('eros', this, 'tab-panel')">Eros Flash Tool (Versi Lama)</button>
+          </div>
+
+          <div id="brokkr" class="tab-panel active">
+            <ol>
+              <li>Buka aplikasi <strong>Brokkr</strong> di HP Host dan izinkan akses perangkat USB Samsung.</li>
+              <li>Centang slot <strong>AP</strong>, lalu pilih file <code>twrp-j111f.tar</code>.</li>
+              <li>Pada <strong>Reboot Options</strong>, pilih <strong>Stay in Download mode</strong> (jangan pilih <em>Normal reboot</em> agar TWRP tidak tertimpa recovery bawaan Samsung).</li>
+              <li>Pastikan <em>Use PIT</em> tidak tercentang, lalu tekan <strong>RUN</strong>.</li>
+            </ol>
+          </div>
+
+          <div id="eros" class="tab-panel">
+            <ol>
+              <li>Buka <strong>Eros Flash Tool</strong> di HP Host dan berikan izin akses USB OTG.</li>
+              <li>Ketuk slot <strong>AP</strong>, lalu pilih file <code>twrp-j111f.tar</code>.</li>
+              <li><strong>Matikan opsi Auto Reboot</strong>, serta pastikan <em>Repartition</em> dan <em>Nand Erase</em> dalam posisi <strong>OFF</strong>.</li>
+              <li>Tekan tombol <strong>Start / Flash</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="verify-box">
+          <strong>Verifikasi Tahap 1:</strong> Status di Brokkr / Eros berubah menjadi hijau (<em>Success / Pass</em>) dan bar putih di bawah tulisan <em>Downloading...</em> pada layar J111F terisi penuh.
+        </div>
+      </div>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 2</span>
+        <h3>Masuk TWRP Pertama Kali &amp; Backup EFS</h3>
+        <ol>
+          <li>Cabut kabel USB dari <code>SM-J111F</code>.</li>
+          <li>Tekan dan tahan <strong>Volume Bawah + Power</strong> selama ±7 detik sampai layar mati (atau cabut baterai 5 detik lalu pasang lagi), lalu <strong>segera tekan dan tahan</strong> tombol <strong>Volume Atas + Home + Power</strong> hingga logo <strong>TWRP</strong> muncul.</li>
+          <li>Geser panah <em>Swipe to Allow Modifications</em>.</li>
+          <li>Masuk ke menu <strong>Backup</strong> &rarr; ketuk <em>Select Storage &rarr; MicroSD</em> &rarr; centang <strong><code>EFS</code></strong> (menjaga IMEI &amp; sinyal), <code>Boot</code>, dan <code>System</code> &rarr; geser untuk mencadangkan.</li>
+        </ol>
+        <div class="verify-box">
+          <strong>Verifikasi Tahap 2:</strong> Muncul layar menu biru/abu-abu bertuliskan <em>Team Win Recovery Project</em> dan proses backup selesai dengan tulisan <em>Backup Complete</em>.
+        </div>
+      </div>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 3</span>
+        <h3>Clean Wipe &amp; Instal Custom ROM dari MicroSD</h3>
+        <ol>
+          <li>Kembali ke menu utama TWRP &rarr; ketuk <strong>Wipe &rarr; Advanced Wipe</strong>.</li>
+          <li>Centang 4 partisi ini saja: <strong>Dalvik / ART Cache</strong>, <strong>System</strong>, <strong>Data</strong>, dan <strong>Cache</strong>. (Jangan centang <em>MicroSD</em>!).</li>
+          <li>Geser <em>Swipe to Wipe</em>, lalu kembali ke menu utama TWRP.</li>
+          <li>Ketuk <strong>Install &rarr; Select Storage &rarr; MicroSD</strong>.</li>
+          <li>Pilih file <code>CustomROM-j111f.zip</code> &rarr; ketuk <em>Add more Zips</em> lalu pilih <code>open_gapps-arm-7.1-pico.zip</code> (opsional).</li>
+          <li>Geser <em>Swipe to Confirm Flash</em> dan tunggu hingga selesai.</li>
+        </ol>
+        <div class="verify-box">
+          <strong>Verifikasi Tahap 3:</strong> Log instalasi di layar TWRP berakhir dengan tulisan <code>...done</code> tanpa muncul pesan error berwarna merah.
+        </div>
+      </div>
+
+      <div class="step-block">
+        <span class="tag-step">TAHAP 4</span>
+        <h3>Reboot &amp; Booting Pertama</h3>
+        <ol>
+          <li>Ketuk <strong>Wipe Cache/Dalvik</strong> &rarr; geser konfirmasi, lalu ketuk <strong>Reboot System</strong>.</li>
+          <li>Jika muncul tawaran instal <em>TWRP App</em>, pilih <strong>Do Not Install</strong>.</li>
+          <li>Booting pertama memakan waktu <strong>5 hingga 10 menit</strong>.</li>
+        </ol>
+        <div class="verify-box">
+          <strong>Verifikasi Tahap 4:</strong> Animasi logo Custom ROM muncul dan HP masuk ke layar pengaturan bahasa awal Android baru.
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: SOLUSI TOMBOL FISIK RUSAK -->
+    <section class="card" id="tombol-rusak">
+      <h2>5. Solusi Jika Tombol Volume Bawah atau Power Bermasalah</h2>
+      <p>
+        Karena Samsung Galaxy J1 Ace memakai <strong>baterai lepas-pasang</strong> dan mendukung perintah <strong>ADB</strong>, kamu tetap bisa melakukan seluruh proses flashing meski tombol fisiknya keras, mendem, atau rusak total. Pilih kondisi HP-mu:
+      </p>
+
+      <div class="tab-group">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" onclick="switchTab('vol-rusak', this, 'hw-panel')">Volume Bawah Rusak</button>
+          <button type="button" class="tab-btn" onclick="switchTab('pwr-rusak', this, 'hw-panel')">Tombol Power Rusak</button>
+          <button type="button" class="tab-btn" onclick="switchTab('dua-rusak', this, 'hw-panel')">Keduanya Rusak</button>
+        </div>
+
+        <!-- Tab Volume Bawah Rusak -->
+        <div id="vol-rusak" class="hw-panel active">
+          <h3>A. Masuk Download Mode Tanpa Tombol Volume Bawah</h3>
+          <ol>
+            <li><strong>Cara 1 — Lewat ADB dari HP Host (Tanpa Alat Tambahan):</strong>
+              Nyalakan J111F secara normal, pastikan <em>USB Debugging</em> aktif, hubungkan ke HP Host lewat kabel OTG, buka aplikasi <strong>Bugjaeger</strong> (tab terminal/perintah), lalu jalankan:
+              <div class="cmd-box">
+                <span id="cmdDownload">adb reboot download</span>
+                <button type="button" class="copy-btn" onclick="copyCmd('cmdDownload', this)">Salin</button>
+              </div>
+              HP akan langsung restart masuk ke layar Download Mode secara otomatis.
+            </li>
+            <li><strong>Cara 2 — Memakai USB Jig Micro-USB (Jika HP sedang mati/bootloop):</strong>
+              Colokkan konektor kecil bernama <em>USB Jig</em> (resistor 301k Ohm) ke lubang charger J111F dalam keadaan mati; HP langsung otomatis masuk ke Download Mode.
+            </li>
+          </ol>
+
+          <h3>B. Paksa Restart &amp; Masuk TWRP Tanpa Tombol Volume Bawah</h3>
+          <ol>
+            <li>Setelah flash TWRP selesai di Download Mode, <strong>buka tutup belakang dan cabut baterai J111F</strong> selama 5 detik.</li>
+            <li>Pasang kembali baterainya, lalu langsung tekan dan tahan <strong>Volume Atas + Home + Power</strong> bersamaan hingga logo TWRP muncul.</li>
+          </ol>
+        </div>
+
+        <!-- Tab Power Rusak -->
+        <div id="pwr-rusak" class="hw-panel">
+          <h3>A. Masuk Download Mode Tanpa Tombol Power</h3>
+          <ol>
+            <li>Cabut baterai J111F selama 5 detik lalu pasang kembali (HP dalam posisi mati).</li>
+            <li>Tekan dan tahan tombol <strong>Volume Bawah + Home</strong> saja (tanpa Power), lalu <strong>sambil tetap menahan kedua tombol tersebut</strong>, colokkan kabel USB OTG yang terhubung ke HP Host.</li>
+            <li>Layar biru peringatan Download Mode akan langsung muncul. Tekan <strong>Volume Atas</strong> 1x untuk masuk ke Download Mode.</li>
+          </ol>
+
+          <h3>B. Menyalakan HP Normal Tanpa Tombol Power</h3>
+          <ol>
+            <li>Lakukan langkah masuk layar biru peringatan Download Mode di atas (tahan <strong>Volume Bawah + Home</strong> sambil colok kabel USB/charger).</li>
+            <li>Saat muncul layar biru bertuliskan <em>Volume Up: Continue</em> dan <em>Volume Down: Cancel (restart phone)</em>, cukup tekan <strong>Volume Bawah</strong> 1x. HP akan langsung restart dan menyala normal.</li>
+          </ol>
+
+          <h3>C. Masuk TWRP Tanpa Tombol Power</h3>
+          <ol>
+            <li><strong>Jika HP dalam keadaan menyala:</strong> Hubungkan ke HP Host lewat OTG, buka <strong>Bugjaeger</strong>, lalu jalankan perintah:
+              <div class="cmd-box">
+                <span id="cmdRecovery">adb reboot recovery</span>
+                <button type="button" class="copy-btn" onclick="copyCmd('cmdRecovery', this)">Salin</button>
+              </div>
+            </li>
+            <li><strong>Jika baru selesai flash TWRP dari Download Mode:</strong> Cabut baterai 5 detik &rarr; pasang lagi &rarr; tahan <strong>Volume Atas + Home</strong> lalu colokkan kabel USB/charger. <em>(Catatan: jika hanya karet tombol luarnya yang lepas, tekan titik saklar logam kecil di bagian dalam casing menggunakan ujung tusuk gigi dengan lembut)</em>.</li>
+          </ol>
+        </div>
+
+        <!-- Tab Keduanya Rusak -->
+        <div id="dua-rusak" class="hw-panel">
+          <div class="banner banner-amber">
+            <strong>Jika Volume Bawah dan Power Rusak Bersamaan:</strong> Seluruh navigasi wajib mengandalkan perintah ADB lewat kabel OTG dari HP Host saat sistem masih bisa menyala.
+          </div>
+          <ol>
+            <li>Pastikan <strong>USB Debugging</strong> sudah dicentang di Opsi Pengembang sebelum memulai proses apa pun.</li>
+            <li>Untuk masuk Download Mode dari HP Host (Bugjaeger), kirim:
+              <div class="cmd-box">
+                <span id="cmdDownloadBoth">adb reboot download</span>
+                <button type="button" class="copy-btn" onclick="copyCmd('cmdDownloadBoth', this)">Salin</button>
+              </div>
+            </li>
+            <li>Untuk masuk ke TWRP dari HP Host (Bugjaeger), kirim:
+              <div class="cmd-box">
+                <span id="cmdRecoveryBoth">adb reboot recovery</span>
+                <button type="button" class="copy-btn" onclick="copyCmd('cmdRecoveryBoth', this)">Salin</button>
+              </div>
+            </li>
+            <li>Jika HP dalam kondisi mati total dan kedua tombol rusak, gunakan <strong>USB Jig Micro-USB</strong> untuk memaksa layar masuk ke Download Mode.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 6: KECEROBOHAN & ANTI-BOOTLOOP -->
+    <section class="card" id="anti-bootloop">
+      <h2>6. Kecerobohan Penyebab Bootloop &amp; Protokol Anti-Bootloop</h2>
+      <p>
+        Mayoritas kasus bootloop pada Samsung Galaxy J1 Ace terjadi akibat kelalaian kecil berikut:
+      </p>
+
+      <div class="mistake-item">
+        <div class="mistake-title">1. Salah Seri Perangkat (SM-J110G / SM-J110H vs SM-J111F)</div>
+        <div class="mistake-fix">
+          <strong>Kecerobohannya:</strong> Mengunduh TWRP atau ROM milik J1 Ace versi lama (<code>SM-J110G/H</code> berchipset <em>Marvell</em>) lalu dipasang ke <code>SM-J111F</code> (chipset <em>Spreadtrum SC9830</em>).<br />
+          <strong>Anti-Bootloop:</strong> Selalu pastikan nama file memiliki kode <code>j111f</code>, <code>j111m</code>, atau <code>j1x3g</code>.
+        </div>
+      </div>
+
+      <div class="mistake-item">
+        <div class="mistake-title">2. Lupa Mengaktifkan OEM Unlock Sebelum Flash</div>
+        <div class="mistake-fix">
+          <strong>Kecerobohannya:</strong> Langsung masuk Download Mode dan flash TWRP tanpa mengaktifkan <em>Buka Kunci OEM</em>, sehingga muncul error merah <code>Custom Binary Blocked by FRP Lock</code> saat dinyalakan.<br />
+          <strong>Anti-Bootloop:</strong> Wajib aktifkan saklar <strong>OEM Unlock</strong> di Opsi Pengembang sebelum masuk Download Mode.
+        </div>
+      </div>
+
+      <div class="mistake-item">
+        <div class="mistake-title">3. Salah Arsitektur GApps (Memasang ARM64 atau Versi Android Terlalu Tinggi)</div>
+        <div class="mistake-fix">
+          <strong>Kecerobohannya:</strong> Memasang paket GApps <code>ARM64</code> atau GApps Android 10/11 ke prosesor 32-bit J111F, membuat animasi booting berputar tanpa henti.<br />
+          <strong>Anti-Bootloop:</strong> Wajib pilih platform <strong>ARM</strong> (32-bit) dan samakan versi Android-nya (misal GApps <code>7.1</code> untuk LineageOS <code>14.1</code>).
+        </div>
+      </div>
+
+      <div class="mistake-item">
+        <div class="mistake-title">4. Dirty Flash (Langsung Install ROM Baru Tanpa Wipe)</div>
+        <div class="mistake-fix">
+          <strong>Kecerobohannya:</strong> Menginstal file ZIP Custom ROM langsung di atas sistem bawaan Samsung tanpa menghapus partisi lama.<br />
+          <strong>Anti-Bootloop:</strong> Wajib lakukan <em>Advanced Wipe</em> pada <strong>System, Data, Cache, dan Dalvik</strong> sebelum menginstal Custom ROM baru.
+        </div>
+      </div>
+
+      <div class="mistake-item">
+        <div class="mistake-title">5. Membiarkan HP Reboot Otomatis Setelah Flash TWRP</div>
+        <div class="mistake-fix">
+          <strong>Kecerobohannya:</strong> Tidak mematikan <em>Auto Reboot</em> di Eros atau tidak memilih <em>Stay in Download mode</em> di Brokkr, sehingga sistem bawaan Samsung menimpa ulang TWRP.<br />
+          <strong>Anti-Bootloop:</strong> Matikan opsi auto-reboot dan langsung masuk TWRP secara manual begitu proses flash selesai.
+        </div>
+      </div>
+
+      <div class="mistake-item">
+        <div class="mistake-title">6. Kabel OTG Longgar atau Baterai Kritis (&lt; 20%)</div>
+        <div class="mistake-fix">
+          <strong>Kecerobohannya:</strong> Menggunakan kabel cas biasa yang mudah goyang atau kehabisan daya saat menulis partisi <code>system</code>.<br />
+          <strong>Anti-Bootloop:</strong> Gunakan kabel data Micro-USB yang kencang, diamkan HP di meja selama proses berjalan, dan pastikan baterai di atas 60%.
+        </div>
+      </div>
+
+      <div class="banner banner-green" style="margin-top: 16px; margin-bottom: 0;">
+        <strong>Protokol Penyelamatan Jika Terlanjur Bootloop (Jangan Panik!):</strong>
+        <ul class="bullets" style="margin-top: 6px; margin-bottom: 0;">
+          <li><strong>Langkah 1 (Masuk TWRP):</strong> Cabut baterai 5 detik &rarr; pasang kembali &rarr; tahan <strong>Volume Atas + Home + Power</strong> hingga masuk ke menu TWRP.</li>
+          <li><strong>Langkah 2 (Format Data / Restore):</strong> Jika sudah punya Backup TWRP, pilih menu <strong>Restore</strong>. Jika belum, pilih <strong>Wipe &rarr; Format Data</strong> (ketik <code>yes</code>) lalu instal ulang file <code>CustomROM-j111f.zip</code> saja tanpa GApps dulu untuk memastikan ROM bisa menyala.</li>
+          <li><strong>Langkah 3 (Kembali ke Firmware Pabrik):</strong> Jika TWRP ikut rusak atau muncul error merah <em>FRP Lock</em>, masuk ke Download Mode &rarr; buka <strong>Brokkr / Eros</strong> di HP Host &rarr; masukkan 4 file Stock Firmware <code>SM-J111F</code> (<code>BL</code>, <code>AP</code>, <code>CP</code>, <code>CSC</code>) &rarr; tekan <strong>RUN / Start</strong> untuk memulihkan HP 100% seperti semula.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Panduan Teknis SM-J111F (No-PC OTG Method) • Siap di-hosting di GitHub Pages
+    </footer>
+  </div>
+
+  <!-- Elemen Toast Notifikasi Pengganti alert() -->
+  <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const listItems = document.querySelectorAll('#prepList input[type="checkbox"]');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const KEY = 'sm_j111f_complete_checklist_v5';
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toastMsg');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function refreshChecklist() {
+      let doneCount = 0;
+      const saved = {};
+      listItems.forEach((box) => {
+        const lbl = box.nextElementSibling;
+        if (box.checked) {
+          doneCount++;
+          if (lbl) lbl.classList.add('done');
+        } else {
+          if (lbl) lbl.classList.remove('done');
+        }
+        saved[box.id] = box.checked;
+      });
+
+      const total = listItems.length || 1;
+      progressFill.style.width = `${(doneCount / total) * 100}%`;
+      if (progressText) {
+        progressText.textContent = `${doneCount}/${listItems.length} Selesai`;
+      }
+
+      try {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      } catch (err) {
+        // Abaikan jika penyimpanan lokal dibatasi mode privat
+      }
+    }
+
+    function resetChecklist() {
+      listItems.forEach((box) => {
+        box.checked = false;
+      });
+      try {
+        localStorage.removeItem(KEY);
+      } catch (err) {}
+      refreshChecklist();
+      showToast('Checklist berhasil direset ke 0/4.');
+    }
+
+    try {
+      const initial = JSON.parse(localStorage.getItem(KEY) || '{}');
+      listItems.forEach((box) => {
+        if (initial[box.id]) box.checked = true;
+      });
+    } catch (err) {}
+
+    listItems.forEach((box) => box.addEventListener('change', refreshChecklist));
+    refreshChecklist();
+
+    // Pergantian Tab Aman Menggunakan closest()
+    function switchTab(panelId, btn, panelClass) {
+      const tabGroup = btn.closest('.tab-group');
+      if (!tabGroup) return;
+
+      tabGroup.querySelectorAll('.' + panelClass).forEach((panel) => {
+        panel.classList.remove('active');
+      });
+
+      const tabBar = btn.closest('.tabs');
+      if (tabBar) {
+        tabBar.querySelectorAll('.tab-btn').forEach((button) => {
+          button.classList.remove('active');
+        });
+      }
+
+      const targetPanel = document.getElementById(panelId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+      btn.classList.add('active');
+    }
+
+    // Salin Perintah ADB dengan Fallback textarea + execCommand
+    function copyCmd(elementId, btn) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText.trim();
+
+      const onSuccess = () => {
+        const original = btn.innerText;
+        btn.innerText = 'Tersalin!';
+        btn.classList.add('copied');
+        showToast(`Perintah "${text}" disalin!`);
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('copied');
+        }, 1600);
+      };
+
+      const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        try {
+          const ok = document.execCommand('copy');
+          if (ok) {
+            onSuccess();
+          } else {
+            showToast('Gagal menyalin otomatis, silakan blok teks secara manual.');
+          }
+        } catch (err) {
+          showToast('Gagal menyalin otomatis, silakan blok teks secara manual.');
+        }
+        document.body.removeChild(textarea);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // Unduh Langsung Dokumen HTML Ini Sebagai File index.html Bersih
+    function downloadIndexHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        // Reset status progres sementara pada salinan file yang diunduh
+        const clonedBar = clone.querySelector('#progressFill');
+        if (clonedBar) clonedBar.style.width = '0%';
+        const clonedText = clone.querySelector('#progressText');
+        if (clonedText) clonedText.textContent = '0/4 Selesai';
+        clone.querySelectorAll('#prepList input[type="checkbox"]').forEach((cb) => {
+          cb.removeAttribute('checked');
+        });
+        clone.querySelectorAll('#prepList label').forEach((lbl) => {
+          lbl.classList.remove('done');
+        });
+        const clonedToast = clone.querySelector('#toastMsg');
+        if (clonedToast) {
+          clonedToast.textContent = '';
+          clonedToast.classList.remove('show');
+        }
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('File index.html mulai diunduh! Siap di-upload ke GitHub.');
+      } catch (err) {
+        showToast('Tidak dapat mengunduh otomatis dari pratinjau ini.');
+      }
+    }
+  </script>
+</body>
+</html>
